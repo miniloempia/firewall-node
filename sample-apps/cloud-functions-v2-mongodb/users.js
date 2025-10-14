@@ -22,8 +22,8 @@ class Users {
   async findBy(username, password) {
     const collection = this.db.collection("users");
     const user = await collection.findOne({
-      username: username,
-      password: password,
+      username: { $eq: username },
+      password: { $eq: password },
     });
 
     if (!user) {
