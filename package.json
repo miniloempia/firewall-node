@@ -8,5 +8,8 @@
     "benchmarks/*",
     "end2end",
     "library"
-  ]
+  ],
+  "dependencies": {
+    "helmet": "8.2.0"
+  }
 }
