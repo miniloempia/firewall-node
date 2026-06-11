@@ -1,6 +1,7 @@
 require("@aikidosec/firewall");
 
 const express = require("express");
+const helmet = require("helmet");
 const morgan = require("morgan");
 const mysql2 = require("mysql2/promise");
 const {
@@ -87,6 +88,7 @@ async function main() {
   dbConnection = await createConnection();
   const app = express();
 
+  app.use(helmet());
   app.use(express.static("public"));
   app.use(express.json());
   app.use(morgan("tiny"));
